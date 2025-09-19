@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Me sigues amando 🥹</title>
+  <style>
+    body {
+      background-color: #fff0f5;
+      font-family: 'Segoe UI', sans-serif;
+      text-align: center;
+      padding: 50px;
+      color: #6b2e53;
+      position: relative;
+      overflow: hidden;
+      transition: background 1s ease;
+      background-size: cover;
+      background-repeat: no-repeat;
+      background-position: center;
+    }
+
+    h1 {
+      font-size: 2.5em;
+      margin-bottom: 40px;
+    }
+
+    button {
+      padding: 15px 25px;
+      font-size: 1.2em;
+      margin: 10px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+
+    #siBtn {
+      background-color: #c1f0c1;
+      color: #2e6b2e;
+    }
+
+    #noBtn {
+      background-color: #f8d7da;
+      color: #6b2e53;
+      position: absolute;
+    }
+
+    #respuesta {
+      margin-top: 30px;
+      font-size: 1.5em;
+      color: #d6336c;
+    }
+
+    #extraBtn {
+      display: none;
+      margin-top: 30px;
+      padding: 10px 20px;
+      font-size: 1em;
+      background-color: #ffe066;
+      color: #6b2e53;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <h1>Me sigues amando 🥹 🥹</h1>
+
+  <button id="siBtn" onclick="mostrarAmor()">Siii 💖</button>
+  <button id="noBtn" onclick="responderNo()">No 😐</button>
+
+  <div id="respuesta"></div>
+  <button id="extraBtn" onclick="segundaOportunidad()">¿Me das otra oportunidad?</button>
+
+  <script>
+    function mostrarAmor() {
+      document.getElementById("respuesta").innerText = "Yo también te amo muchisisisimo 💖💖";
+    }
+
+    const mensajes = [
+      "¿Por quéee?",
+      "¿Seguraaaa?",
+      "¿Amas a Joel Veda 🥹?",
+      "No me hagas esto 😢",
+      "Ok... 😔"
+    ];
+
+    let paso = 0;
+    let tamaño = 1.2;
+    let botonQuieto = false;
+
+    function responderNo() {
+      const respuesta = document.getElementById("respuesta");
+      const noBtn = document.getElementById("noBtn");
+
+      if (paso < mensajes.length) {
+        respuesta.innerText = mensajes[paso];
+
+        if (paso === 2) {
+          noBtn.innerText = "Sí 😳";
+        } else if (paso > 2) {
+          noBtn.innerText = "No 😐";
+        }
+
+        paso++;
+        tamaño -= 0.2;
+        noBtn.style.fontSize = tamaño + "em";
+        noBtn.style.padding = (15 * tamaño) + "px " + (25 * tamaño) + "px";
+
+        const maxX = window.innerWidth - noBtn.offsetWidth;
+        const maxY = window.innerHeight - noBtn.offsetHeight;
+        const randomX = Math.floor(Math.random() * (maxX / 2));
+        const randomY = Math.floor(Math.random() * (maxY / 2));
+        noBtn.style.left = randomX + "px";
+        noBtn.style.top = randomY + "px";
+      } else {
+        noBtn.style.display = "none";
+        respuesta.innerText = "😭 El botón ya no aguanta más...";
+        document.body.style.backgroundImage = "url('https://i.imgur.com/NM5tGQv.gif')";
+        document.getElementById("extraBtn").style.display = "inline-block";
+      }
+    }
+
+    function segundaOportunidad() {
+      document.body.style.backgroundImage = "none";
+      document.body.style.backgroundColor = "#fff0f5";
+      document.getElementById("respuesta").innerText = "Sabía que no me ibas a dejar 💖";
+      document.getElementById("extraBtn").style.display = "none";
+    }
+
+    const noBtn = document.getElementById("noBtn");
+    document.addEventListener("mousemove", function(e) {
+      if (botonQuieto || noBtn.style.display === "none") return;
+
+      const rect = noBtn.getBoundingClientRect();
+      const distancia = 80;
+      const dentro =
+        e.clientX > rect.left - distancia &&
+        e.clientX < rect.right + distancia &&
+        e.clientY > rect.top - distancia &&
+        e.clientY < rect.bottom + distancia;
+
+      const tocado =
+        e.clientX > rect.left &&
+        e.clientX < rect.right &&
+        e.clientY > rect.top &&
+        e.clientY < rect.bottom;
+
+      if (tocado) {
+        botonQuieto = true;
+        return;
+      }
+
+      if (dentro) {
+        const maxX = window.innerWidth - noBtn.offsetWidth;
+        const maxY = window.innerHeight - noBtn.offsetHeight;
+        const randomX = Math.floor(Math.random() * (maxX / 2));
+        const randomY = Math.floor(Math.random() * (maxY / 2));
+        noBtn.style.left = randomX + "px";
+        noBtn.style.top = randomY + "px";
+      }
+    });
+  </script>
+</body>
+</html>
